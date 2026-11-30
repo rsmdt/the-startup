@@ -57,7 +57,7 @@ question*.
 
 ### 3. Run the Dynamic Workflow
 
-These instructions are the opt-in: call the Workflow tool directly with an inline script. Do not load the workflow-authoring reference or assemble the script through shell commands first — runs that detour through either stall before launching. Read reference/workflow.md and the four agent references. Author one workflow script that implements
+Use a dynamic workflow. Read reference/workflow.md and the four agent references. Author one workflow script that implements
 the contract exactly, with each agent's prompt taken from its reference and its placeholders filled.
 Launch it with the Workflow tool, passing the question and the angles as `args`.
 
