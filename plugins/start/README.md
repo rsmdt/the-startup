@@ -264,20 +264,22 @@ Multi-agent code review with specialized perspectives running in parallel.
 
 **Usage:**
 ```bash
-/review                          # Review staged changes
+/review                          # Review the current branch plus uncommitted changes
 /review 123                      # Review PR number
 /review feature/auth             # Review branch changes
 /review src/auth/ src/users/     # Review specific files/directories
-/review staged                   # Explicitly review staged changes
+/review staged                   # Review staged changes
 ```
 
 **Key Features:**
-- **Parallel Specialists** - Security, Performance, Quality, and Test agents review simultaneously
-- **Conditional Perspectives** - Concurrency, Dependencies, Compatibility, Accessibility activate when relevant
-- **Target Auto-Detection** - Detects PR number, staged changes, file path, or branch diffs
+- **Parallel Reviewers** - Correctness, Security, Performance, and Quality are reviewed simultaneously
+- **Conditional Perspectives** - Concurrency, Dependencies, Compatibility, Data migration, Accessibility, Constitution, Reuse activate when relevant
+- **Target Auto-Detection** - Detects PR number, staged changes, file path, branch diffs, or a freeform description
+- **Plan Confirmation** - Scope, detected stack, dimensions, and agent count are confirmed before the review starts
+- **Adversarial Verification** - Each unique finding is re-checked against the cited code before it reaches the report
 - **Confidence Scoring** - Each finding includes confidence level (HIGH/MEDIUM/LOW)
 - **Severity Classification** - CRITICAL, HIGH, MEDIUM, LOW findings
-- **Standard or Team Mode** - Fire-and-forget subagents or persistent teammates with coordination
+- **Specialist Routing** - A dimension runs on an installed specialist agent when one matches, on a plain reviewer otherwise
 
 <details>
 <summary><strong>View Details</strong></summary>
@@ -286,20 +288,22 @@ Multi-agent code review with specialized perspectives running in parallel.
 
 | Perspective | Focus Areas |
 |-------------|-------------|
+| **Correctness** | Logic, edge cases, error paths, test coverage of the new paths |
 | **Security** | SQL injection, XSS, hardcoded secrets, auth bypasses, input validation |
 | **Performance** | N+1 queries, missing indexes, memory leaks, inefficient algorithms |
-| **Quality** | Code complexity, naming, SOLID principles, error handling, duplication |
-| **Tests** | Coverage gaps, missing edge cases, test quality, assertion completeness |
+| **Quality** | Naming, patterns, smells, YAGNI |
 
 **Conditional Perspectives (activated when relevant):**
 
 | Perspective | Trigger |
 |-------------|---------|
-| **Concurrency** | async/await, Promise, threading detected |
+| **Concurrency** | Async code or shared state |
 | **Dependencies** | Dependency file changes |
-| **Compatibility** | Public API or schema changes |
-| **Accessibility** | Frontend component changes |
+| **Compatibility** | Public API, schema, or config changes |
+| **Data migration** | Data migrations in the change |
+| **Accessibility** | User-facing UI changes |
 | **Constitution** | CONSTITUTION.md exists in project |
+| **Reuse** | The change adds code an existing internal helper, utility, or component already provides |
 
 ```mermaid
 flowchart TD
@@ -308,12 +312,14 @@ flowchart TD
     B --> |staged| D[Load Staged Changes]
     B --> |branch| E[Load Branch Diff]
     B --> |files| F[Load File Contents]
-    C --> G[Launch Parallel Agents<br/>Security, Performance<br/>Quality, Tests + conditionals]
-    D --> G
-    E --> G
-    F --> G
-    G --> |merge| H[Consolidate Findings<br/>Deduplicate, rank by severity]
-    H --> I[Verdict + Next Steps]
+    C --> P[Confirm Plan<br/>Scope, stack, dimensions]
+    D --> P
+    E --> P
+    F --> P
+    P --> G[Launch Parallel Reviewers<br/>Correctness, Security<br/>Performance, Quality + conditionals]
+    G --> |merge| H[Consolidate Findings<br/>Merge duplicates]
+    H --> V[Verify Findings<br/>Adversarial, severity-scaled]
+    V --> I[Ranked Report<br/>Verdict + Next Steps]
 ```
 
 </details>
@@ -380,9 +386,9 @@ flowchart TD
 
 ### `/analyze <area>`
 
-Discover and document business rules, technical patterns, and system interfaces through iterative exploration.
+Deep-research analysis of a codebase, a topic, or both, answered with cited and independently verified findings.
 
-**Purpose:** Extract organizational knowledge from existing codebase and create reusable documentation
+**Purpose:** Answer a mechanism-level question with evidence — every claim carries a `file:line` or URL and must survive adversarial verification before it reaches the report
 
 **Usage:**
 ```bash
@@ -394,17 +400,16 @@ Discover and document business rules, technical patterns, and system interfaces 
 <details>
 <summary><strong>View Details</strong></summary>
 
-Uses cyclical discovery-documentation-review workflow to extract organizational knowledge. Specialist agents explore the codebase to identify patterns, rules, and interfaces across business, technical, security, performance, integration, data, testing, and deployment areas. Documentation is automatically organized into `docs/domain/`, `docs/patterns/`, and `docs/interfaces/` directories.
+Clarifies the question and agrees 2–6 research angles with you, then runs one dynamic workflow: a research agent per angle gathers cited claims, duplicate claims are merged, three independent verifiers try to refute each claim, and one report is written from the claims that survived. Refuted, unverified, and unanswered parts of the question are presented alongside the findings. The report can be persisted to `docs/research/`.
 
 ```mermaid
 flowchart TD
-    A([Analysis Request]) --> |initialize| B[Scope Definition<br/>Clarify analysis area<br/>Set cycle plan]
-    B --> |start cycle| C[Discovery Phase<br/>Specialist analysis<br/>Pattern identification]
-    C --> |document| D[Documentation Phase<br/>Create domain docs<br/>Create pattern docs<br/>Create interface docs]
-    D --> |review| E[Review and Validation<br/>Check completeness<br/>Identify gaps]
-    E --> |continue?| F{More Cycles<br>Needed?}
-    F --> |yes| C
-    F --> |no| G[Final Summary<br/>Analysis report<br/>Recommendations<br/>Next steps]
+    A([Analysis Request]) --> |clarify| B[Clarify and Scope<br/>Refine the question<br/>Agree the angles]
+    B --> |launch| C[Research<br/>One agent per angle<br/>Cited claims]
+    C --> D[Consolidate<br/>Merge duplicate claims]
+    D --> E[Verify<br/>Three adversarial voters per claim]
+    E --> F[Synthesize<br/>Report from confirmed claims]
+    F --> G[Present<br/>Findings, refuted and unverified claims<br/>Open questions]
 ```
 
 </details>

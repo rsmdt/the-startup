@@ -244,11 +244,11 @@ Claude will:
 /review
 ```
 
-Four parallel specialists review your code:
+Four core dimensions are reviewed in parallel:
+- 🧪 **Correctness** - Logic, edge cases, error paths, test coverage
 - 🔒 **Security** - Authentication, authorization, input validation
 - ⚡ **Performance** - Query optimization, memory management
 - ✨ **Quality** - Code style, design patterns, maintainability
-- 🧪 **Tests** - Coverage gaps, edge cases
 
 ---
 
@@ -324,7 +324,7 @@ What do you need to do?
 | Aspect | `/analyze` | `/document` |
 |--------|------------------|-------------------|
 | **Purpose** | Discover what exists | Generate documentation |
-| **Output** | Knowledge documentation | API docs, READMEs, JSDoc |
+| **Output** | Cited findings report | API docs, READMEs, JSDoc |
 
 **refactor vs debug** — *Improvement vs fixing*
 
@@ -552,7 +552,7 @@ Implementation drifting from the spec? Caught automatically during `/implement`.
 
 ### Adaptive Code Review
 
-`/review` auto-detects what matters. Async code triggers concurrency review. Dependency changes trigger supply-chain checks. UI changes trigger accessibility audits. 5 base perspectives + conditional specialists.
+`/review` auto-detects what matters. Async code triggers concurrency review. Dependency changes trigger supply-chain checks. UI changes trigger accessibility audits. 4 core dimensions + conditional ones.
 
 ### Non-Linear Specs
 
