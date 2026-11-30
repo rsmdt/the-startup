@@ -158,9 +158,9 @@ A workflow cannot ask anything once it starts, so this is the only gate.
 
 ### 5. Run it as a dynamic workflow
 
-Call the Workflow tool directly with an inline script for the confirmed plan. Do not load the
-workflow-authoring reference and do not assemble the script through shell commands first — runs that
-detour through either have stalled before launching. The script must implement these phases, in order,
+Use a dynamic workflow: call the Workflow tool directly with an inline script for the confirmed plan.
+Do not assemble the script through shell commands first — runs that took that detour have stalled
+before launching. The script must implement these phases, in order,
 with these checks — they are the parts that make the review trustworthy, not stylistic preferences:
 
 **Review** — one agent per (dimension × file group), in parallel. Each reads the full changed files plus
