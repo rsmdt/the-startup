@@ -628,7 +628,7 @@ The plugin encourages structured knowledge management:
     └── [3-digit-number]-[feature-name]/
         ├── spec.md                          # Requirements, Solution, Plan parts + Ledger
         ├── review.md                        # Solution review report
-        ├── events.jsonl                     # Event log the dashboard replays
+        ├── events.jsonl                     # Spec event log
         └── .tracker/                        # Implementation tasks (phase → slices → scenarios)
 
 docs/

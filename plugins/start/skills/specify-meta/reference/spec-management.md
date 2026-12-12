@@ -14,7 +14,7 @@
 ├── 001-user-authentication/
 │   ├── spec.md                   # Requirements, Solution, Plan parts + Ledger (gates in frontmatter)
 │   ├── review.md                 # Solution review report — written by specify-solution's review workflow
-│   ├── events.jsonl              # Event log — appended by spec.js and task.js; the dashboard reads it
+│   ├── events.jsonl              # Event log — appended by spec.js and task.js
 │   └── .tracker/                 # Implementation tasks — created by specify-plan via task.js
 │       ├── <phase-task>.md       #   one root task per plan phase
 │       ├── <slice-task>.md       #   slice tasks under their phase (code brief in body)
