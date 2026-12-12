@@ -244,10 +244,11 @@ Claude will:
 /review
 ```
 
-Four core dimensions are reviewed in parallel:
+Five core dimensions are reviewed in parallel:
 - 🧪 **Correctness** - Logic, edge cases, error paths, test coverage
 - 🔒 **Security** - Authentication, authorization, input validation
 - ⚡ **Performance** - Query optimization, memory management
+- ✂️ **Simplification** - Net-less code, speculative abstractions, pass-through layers
 - ✨ **Quality** - Code style, design patterns, maintainability
 
 ---
@@ -552,7 +553,7 @@ Implementation drifting from the spec? Caught automatically during `/implement`.
 
 ### Adaptive Code Review
 
-`/review` auto-detects what matters. Async code triggers concurrency review. Dependency changes trigger supply-chain checks. UI changes trigger accessibility audits. 4 core dimensions + conditional ones.
+`/review` auto-detects what matters. Async code triggers concurrency review. Dependency changes trigger supply-chain checks. UI changes trigger accessibility audits. 5 core dimensions + conditional ones.
 
 ### Non-Linear Specs
 
