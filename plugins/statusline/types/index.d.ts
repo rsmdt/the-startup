@@ -28,6 +28,6 @@ export type Snapshot = {
 
 declare module 'claude-code' {
   interface PluginState {
-    statusline: { snapshot: Snapshot | null; lines: Lines }
+    statusline: { snapshot: Snapshot | null; lines: Lines; isOff: boolean }
   }
 }

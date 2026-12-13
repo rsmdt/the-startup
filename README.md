@@ -459,6 +459,8 @@ This means all 15 skills can be available without consuming significant context 
 
 The `statusline` plugin draws a custom statusline that displays context usage, session cost, and other useful information directly in your Claude Code terminal. It is a Claude Code mod, so no `statusLine` command is needed in `settings.json`; it replaces whatever status line is set there.
 
+Turn it off with `/start-statusline off` and back on with `/start-statusline on`. While it is off, Claude Code shows the `statusLine` set in `settings.json`, or none. The choice is kept across sessions.
+
 ### What You See
 
 ```

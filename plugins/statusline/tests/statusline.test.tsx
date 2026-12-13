@@ -1,4 +1,4 @@
-import type { On } from 'claude-code'
+import type { CommandRunInput, On } from 'claude-code'
 import { expect, test } from 'claude-code/testing'
 
 import type { Snapshot } from '../types'
@@ -103,6 +103,12 @@ const STATUS_LINE = {
 } as const
 
 function answerEngine(on: On, config: string | undefined) {
+  const stored = new Map<string, unknown>()
+  on('store.get', (_, e) => ({ value: stored.get(e.key) }))
+  on('store.set', (_, e) => {
+    stored.set(e.key, e.value)
+    return { value: { isSet: true, version: 1 } }
+  })
   on('session.start', (_, e) => ({ cwd: e.cwd }))
   on('session.cwd', () => ({ value: '/Users/ada/Code/project' }))
   on('session.model', () => ({ value: 'claude-opus-5-5' }))
@@ -190,3 +196,32 @@ test('the status line draws the configured format on the terminal', async ($, on
   expect(await ui.keepsBeneath()).toBe(false)
   await ui.unmount()
 })
+
+test('/start-statusline off hides the line and on brings it back', async ($, on) => {
+  answerEngine(on, 'format = "<branch>"')
+  await $.session.start({ cwd: '/Users/ada/Code/project', surface: 'terminal', isInteractive: true })
+  await settle()
+
+  expect((await $.command.run(toggle('off'))).text).toBe('Status line off.')
+  const hidden = await $.ui.mount(STATUS_LINE)
+  expect(await hidden.keepsBeneath()).toBe(true)
+  await hidden.unmount()
+
+  expect((await $.command.run(toggle(''))).text).toBe(
+    'Status line is off. Use /start-statusline on or /start-statusline off.',
+  )
+  expect((await $.command.run(toggle('on'))).text).toBe('Status line on.')
+  const shown = await $.ui.mount(STATUS_LINE)
+  expect(await shown.keepsBeneath()).toBe(false)
+  await shown.unmount()
+})
+
+
+function toggle(args: string): CommandRunInput {
+  return {
+    command: 'start-statusline',
+    args,
+    origin: { kind: 'composer' },
+    presentation: { isFullscreen: false, columns: 120 },
+  }
+}

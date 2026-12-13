@@ -14,9 +14,12 @@ import {
 
 const REFRESH_MS = 60_000
 const EDIT_TOOLS = new Set(['Edit', 'Write'])
+const COMMAND = 'start-statusline'
+const OFF_KEY = 'isOff'
 
 const snapshotAtom = atom({ plugin: 'statusline', key: 'snapshot' } as const, null as Snapshot | null)
 const linesAtom = atom({ plugin: 'statusline', key: 'lines' } as const, { added: 0, removed: 0 } as Lines)
+const isOffAtom = atom({ plugin: 'statusline', key: 'isOff' } as const, false)
 
 let ticker: Timer | undefined
 let refreshing: Promise<void> | undefined
@@ -28,9 +31,27 @@ export const register: Register = on => {
     const started = await next(e)
     ticker?.cancel()
     ticker = $.clock.every(REFRESH_MS, () => requestRefresh($))
+    const isOff = (await $.store.get(OFF_KEY)) === true
+    await update($, isOffAtom, () => isOff)
+    await $.command.register({ name: COMMAND, description: 'Turn the status line on or off', argumentHint: 'on|off' })
     requestRefresh($)
 
     return started
+  })
+
+  on('command.run', { command: COMMAND }, async ($, e) => {
+    const choice = e.args.trim().toLowerCase()
+    if (choice !== 'on' && choice !== 'off') {
+      const isOff = await read($, isOffAtom)
+
+      return { text: `Status line is ${isOff ? 'off' : 'on'}. Use /${COMMAND} on or /${COMMAND} off.` }
+    }
+
+    const isOff = choice === 'off'
+    await $.store.set(OFF_KEY, isOff)
+    await update($, isOffAtom, () => isOff)
+
+    return { text: `Status line ${choice}.` }
   })
 
   on('prompt.submit', ($, e, next) => {
@@ -60,7 +81,7 @@ export const register: Register = on => {
   })
 
   on('ui.render', { component: 'StatusLine' }, async ($, e, next) => {
-    if (e.props.isManaged || e.props.maxRows === 0) return next(e)
+    if (e.props.isManaged || e.props.maxRows === 0 || (await read($, isOffAtom))) return next(e)
 
     const snapshot = await read($, snapshotAtom)
     if (!snapshot) return next(e)
