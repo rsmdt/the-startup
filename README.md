@@ -66,7 +66,7 @@
 curl -fsSL https://raw.githubusercontent.com/rsmdt/the-startup/main/install.sh | sh
 ```
 
-This installs the core plugins, configures the default output style, and sets up the [statusline](#-statusline) with a customizable config file.
+This installs the core plugins and the [statusline](#-statusline) plugin, configures the default output style, and creates the statusline's customizable config file.
 
 <details>
 <summary><strong>Manual Installation</strong></summary>
@@ -79,6 +79,7 @@ Start `claude` and run the following:
 
 /plugin install start@the-startup  # Install the Start plugin (core workflows)
 /plugin install team@the-startup   # (Optional) Install the Team plugin (specialized agents)
+/plugin install statusline@the-startup  # (Optional) Install the Statusline plugin
 ```
 
 </details>
@@ -371,6 +372,10 @@ The Agentic Startup is distributed as **Claude Code marketplace plugins**—nati
 
 **📖 [View all available agents →](plugins/team/README.md)**
 
+### Statusline Plugin (`statusline@the-startup`) — *Optional*
+
+**Status line mod** — draws context usage, session cost, git branch and more under the prompt, configured in a TOML file. See [Statusline](#-statusline).
+
 ---
 
 ## 🎨 Output Styles
@@ -452,7 +457,7 @@ This means all 15 skills can be available without consuming significant context 
 
 ## 📊 Statusline
 
-The installer sets up a custom statusline that displays context usage, session cost, and other useful information directly in your Claude Code terminal.
+The `statusline` plugin draws a custom statusline that displays context usage, session cost, and other useful information directly in your Claude Code terminal. It is a Claude Code mod, so no `statusLine` command is needed in `settings.json`; it replaces whatever status line is set there.
 
 ### What You See
 
@@ -481,7 +486,7 @@ Both context usage and cost display color-coded warnings:
 
 ### Configuration
 
-The statusline reads from `~/.config/the-agentic-startup/statusline.toml`:
+The statusline reads `~/.config/the-agentic-startup/statusline.toml` and picks up changes on the next prompt; without the file it uses the defaults below:
 
 ```toml
 # Format string (customize what's displayed)
@@ -519,7 +524,7 @@ danger = 90
 | `<model>` | Model and output style | `🤖 Opus 4.5 (The Startup)` |
 | `<context>` | Context usage bar and percentage | `🧠 ⣿⣿⡇⠀⠀ 50%` |
 | `<session>` | Duration and cost | `🕐 30m  💰 $1.50` |
-| `<lines>` | Lines added/removed | `+156/-23` |
+| `<lines>` | Lines added/removed by edits this session | `+156/-23` |
 | `<spec>` | Active spec ID (when in .start/specs/) | `📋 005` |
 | `<help>` | Help text | `? for shortcuts` |
 
