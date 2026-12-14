@@ -84,7 +84,7 @@ eval agents keep their holdout scripts and screenshots there, out of the code ag
 
 ### 5. Run the Dynamic Workflow
 
-These instructions are the opt-in: call the Workflow tool directly with an inline script. Do not load the workflow-authoring reference or assemble the script through shell commands first — runs that detour through either stall before launching. Read reference/loop.md and the five agent references. Author one workflow script that implements the
+Use a dynamic workflow. Read reference/loop.md and the five agent references. Author one workflow script that implements the
 loop contract exactly, with each agent's prompt taken from its reference and its placeholders filled
 from steps 1–4. Launch it with the Workflow tool, passing the resolved values as `args`.
 

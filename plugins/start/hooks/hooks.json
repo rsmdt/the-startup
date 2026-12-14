@@ -1,4 +1,0 @@
-{
-  "description": "The start dashboard mod",
-  "modules": ["../mod/dashboard.ts"]
-}

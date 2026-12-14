@@ -13,11 +13,10 @@ set -e
 # -----------------------------------------------------------------------------
 
 MARKETPLACE="rsmdt/the-startup"
-PLUGINS="team@the-startup start@the-startup"
-STATUSLINE_URL="https://raw.githubusercontent.com/rsmdt/the-startup/main/scripts/statusline.sh"
+PLUGINS="team@the-startup start@the-startup statusline@the-startup"
 CONFIG_URL="https://raw.githubusercontent.com/rsmdt/the-startup/main/scripts/statusline.toml"
 STATUSLINE_DIR="$HOME/.config/the-agentic-startup"
-STATUSLINE_PATH="$STATUSLINE_DIR/statusline.sh"
+LEGACY_STATUSLINE_PATH="$STATUSLINE_DIR/statusline.sh"
 CONFIG_PATH="$STATUSLINE_DIR/statusline.toml"
 SETTINGS_FILE="$HOME/.claude/settings.json"
 OUTPUT_STYLE="start:The Startup"
@@ -205,14 +204,6 @@ statusline() {
   # Create target directory
   mkdir -p "$STATUSLINE_DIR"
 
-  # Download statusline script
-  info "Downloading statusline..."
-  if ! curl -fsSL "$STATUSLINE_URL" -o "$STATUSLINE_PATH" 2>/dev/null; then
-    error "Failed to download statusline"
-    exit 3
-  fi
-  chmod +x "$STATUSLINE_PATH"
-
   # Download config if it doesn't exist (preserve user customizations)
   if [ ! -f "$CONFIG_PATH" ]; then
     info "Creating default config..."
@@ -225,10 +216,10 @@ statusline() {
     info "Config exists, preserving customizations"
   fi
 
-  # Configure statusLine in settings.json
   tmp_file=$(mktemp)
-  if jq --arg cmd "$STATUSLINE_PATH" '.statusLine = {"type": "command", "command": $cmd}' "$SETTINGS_FILE" > "$tmp_file"; then
+  if jq --arg cmd "$LEGACY_STATUSLINE_PATH" 'if .statusLine.command == $cmd then del(.statusLine) else . end' "$SETTINGS_FILE" > "$tmp_file"; then
     mv "$tmp_file" "$SETTINGS_FILE"
+    rm -f "$LEGACY_STATUSLINE_PATH"
     success "Statusline installed"
   else
     rm -f "$tmp_file"

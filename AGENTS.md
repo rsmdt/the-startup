@@ -14,6 +14,7 @@ Details about any individual skill, agent, workflow, or style live next to that 
 plugins/              one directory per marketplace plugin
   start/              the workflow plugin: skills/, output-styles/, scripts/
   team/               the agent library: agents/the-<role>/<activity>.md, skills/
+  statusline/         the status line mod: hooks/ (its hooks module), types/, tests/
 ```
 
 Inside a plugin:

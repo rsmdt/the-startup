@@ -44,7 +44,7 @@ pipeline and never a separate report.
 
 ```
 Dimension {
-  key: String                   // correctness | security | performance | quality | <conditional>
+  key: String                   // correctness | security | performance | simplification | quality | <conditional>
   title: String
   focus: String                 // what this dimension looks for, stack-specific instructions included
   agentType: String?            // installed specialist to route to; absent = plain reviewer
@@ -134,12 +134,17 @@ what makes a reuse finding checkable instead of a preference.
 
 Core dimensions fire on every change and are never dropped: **correctness** (logic, edge cases, error
 paths, and whether the new paths are actually covered by tests), **security**, **performance**,
-**quality** (naming, patterns, smells, YAGNI).
+**simplification** (code that costs more to read, change, or test than its job requires: net-less code
+whose deletion changes no observable behavior, speculative generality, pass-through layers and shallow
+modules, duplication and redundant state, needlessly nested or clever control flow — every finding
+proves the simpler shape preserves behavior and names the cost it removes), **quality** (naming,
+consistency with project conventions and patterns, readability of what must stay).
 
 Add conditional dimensions on any hard signal: concurrency (async or shared state), dependencies
 (manifest changes), compatibility (public API, schema, or config changes), data-migration, accessibility
 (user-facing UI), constitution (the project has `CONSTITUTION.md`), reuse (the change adds code that a
-detected internal helper, utility, or component already provides).
+detected internal helper, utility, or component already provides; duplication inside the change itself
+stays with simplification).
 
 Then look for installed specialist subagents whose descriptions match a dimension, and note the mapping.
 There may be none — that is normal and not an error. A dimension with no specialist runs on a plain
@@ -152,15 +157,16 @@ correctness on core logic); a second reviewer only splits a heavy dimension acro
 
 Present, compactly: the resolved scope and file count, the detected stack and how it was detected, the
 dimensions with which specialist (or "plain reviewer") handles each, the effort per dimension, and the
-rough agent count. Ask the user to confirm, adjust, or cancel. Wait for the answer.
+rough agent count. Then ask with the AskUserQuestion tool — options Confirm (recommended), Adjust, and
+Cancel — never as a question in prose. Wait for the answer.
 
 A workflow cannot ask anything once it starts, so this is the only gate.
 
 ### 5. Run it as a dynamic workflow
 
-Call the Workflow tool directly with an inline script for the confirmed plan. Do not load the
-workflow-authoring reference and do not assemble the script through shell commands first — runs that
-detour through either have stalled before launching. The script must implement these phases, in order,
+Use a dynamic workflow: call the Workflow tool directly with an inline script for the confirmed plan.
+Do not assemble the script through shell commands first — runs that took that detour have stalled
+before launching. The script must implement these phases, in order,
 with these checks — they are the parts that make the review trustworthy, not stylistic preferences:
 
 **Review** — one agent per (dimension × file group), in parallel. Each reads the full changed files plus

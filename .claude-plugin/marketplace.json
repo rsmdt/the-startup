@@ -18,6 +18,11 @@
       "name": "team",
       "source": "./plugins/team",
       "description": "Team consisting of specialized agents for software development"
+    },
+    {
+      "name": "statusline",
+      "source": "./plugins/statusline",
+      "description": "Status line drawn by a mod, configured in ~/.config/the-agentic-startup/statusline.toml"
     }
   ]
 }

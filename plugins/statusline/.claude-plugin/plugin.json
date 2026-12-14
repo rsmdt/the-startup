@@ -1,0 +1,13 @@
+{
+  "name": "statusline",
+  "version": "1.0.0",
+  "description": "Status line drawn by a mod and configured in ~/.config/the-agentic-startup/statusline.toml",
+  "author": {
+    "name": "Rudolf S."
+  },
+  "homepage": "https://github.com/rsmdt/the-startup",
+  "repository": "https://github.com/rsmdt/the-startup",
+  "license": "MIT",
+  "keywords": ["statusline", "mod"],
+  "types": "./types/index.d.ts"
+}

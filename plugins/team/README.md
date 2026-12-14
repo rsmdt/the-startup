@@ -2,7 +2,7 @@
 
 **Specialized agent library for Claude Code with consolidated, high-signal activities for software delivery.**
 
-The `team` plugin provides **8 specialized roles**, **15 activity-based agents**, and **14 reusable skills**. This consolidation keeps specialist depth while reducing overlap and context bloat.
+The `team` plugin provides **8 specialized roles**, **16 activity-based agents**, and **14 reusable skills**. This consolidation keeps specialist depth while reducing overlap and context bloat.
 
 ---
 
@@ -30,7 +30,7 @@ The `team` plugin provides **8 specialized roles**, **15 activity-based agents**
 |----------|-------|
 | `research-product` | Market analysis, requirement clarification, prioritization, stakeholder alignment |
 
-### The Architect (4 activities)
+### The Architect (5 activities)
 
 **System design and technical governance specialist**
 
@@ -38,7 +38,8 @@ The `team` plugin provides **8 specialized roles**, **15 activity-based agents**
 |----------|-------|
 | `design-system` | Scalable architecture, service boundaries, data + deployment strategy |
 | `review-security` | Application security + dependency/supply-chain review |
-| `review-robustness` | Complexity and concurrency risk review |
+| `review-robustness` | Concurrency, resource, and failure-path risk review |
+| `review-simplification` | Unnecessary complexity, net-less code, speculative abstractions |
 | `review-compatibility` | Breaking-change detection, migration safety, backwards compatibility |
 
 ### The Developer (2 activities)
