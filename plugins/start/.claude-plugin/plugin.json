@@ -1,6 +1,6 @@
 {
   "name": "start",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "description": "Workflow orchestration commands for agentic software development",
   "author": {
     "name": "Rudolf S."

@@ -9,6 +9,27 @@ Entries are added only when a release is cut. Work in progress is not tracked he
 
 This file retains detailed entries for the last 10 minor releases plus their patch revisions. Older release notes are linked to their [GitHub release page](https://github.com/rsmdt/the-startup/releases).
 
+## [5.0.0] - 2026-12-14
+
+### Highlights
+
+- **Simpler code reviews**: `/start:review` always checks for code that could be smaller, including code you could delete without changing behavior.
+- **Status line as a plugin**: the new `statusline` plugin draws the status line itself, still configured in `statusline.toml`.
+
+### Added
+- **`statusline` plugin** (1.0.0): a Claude Code mod that draws the status line from `~/.config/the-agentic-startup/statusline.toml`, with built-in defaults when the file is missing. No `statusLine` command is needed in `settings.json`. `<lines>` counts the lines the session's edits added and removed. `/start-statusline on|off` turns it on or off, and the choice is kept across sessions.
+- **Simplification review dimension**: `/start:review` always runs it. It flags net-less code (code whose deletion changes no behavior), speculative generality, pass-through layers, duplication and needlessly complex control flow.
+- **`the-architect/review-simplification` agent** in `team`: a review-only specialist for the simplification dimension.
+
+### Changed
+- `/start:review` confirms its plan with a dialog (Confirm, Adjust or Cancel) instead of a question in the chat. Quality now covers naming, patterns and conventions only.
+- `review-robustness` covers runtime risk only: concurrency, resource lifetimes and failure paths. Its checklists are part of the agent file.
+- `install.sh` installs the `statusline` plugin, and removes the old status line script and the `statusLine` entry that pointed to it.
+
+### Removed
+- **BREAKING**: the dashboard mod and `/start-dashboard`. The spec event log (`events.jsonl`) is still written.
+- `scripts/statusline.sh`, replaced by the `statusline` plugin.
+
 ## [4.0.0] - 2026-10-26
 
 ### Highlights
